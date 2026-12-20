@@ -40,7 +40,7 @@ Then open <http://127.0.0.1:8000/>, register an account, and add a paper.
 
 ## Demo video
 
-<VIDEO_URL>
+[LitNotes demo (16s, Unlisted)](https://github.com/yaping-pro/litnotes/releases/download/v1/demo.mp4)
 
 ## Distinctness
 
