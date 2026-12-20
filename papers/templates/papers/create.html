@@ -1,0 +1,14 @@
+{% extends "papers/layout.html" %}
+{% block body %}
+<h1>New paper</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{% url 'create' %}">
+  {% csrf_token %}
+  <input name="title" placeholder="Title" required>
+  <input name="authors" placeholder="Authors" required>
+  <input name="year" placeholder="Year" required>
+  <input name="tags" placeholder="tags, comma separated">
+  <textarea name="notes" placeholder="Notes"></textarea>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

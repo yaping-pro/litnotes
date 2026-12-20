@@ -1,0 +1,23 @@
+{% extends "papers/layout.html" %}
+{% block body %}
+<h1>Your papers</h1>
+<form method="get" action="{% url 'index' %}">
+  <input name="q" placeholder="Search title or author" value="{{ q }}">
+  <button type="submit">Search</button>
+</form>
+<p id="live-count"></p>
+<ul id="live-results"></ul>
+<ul>
+  {% for p in papers %}
+  <li>
+    <a href="{% url 'detail' p.pk %}">{{ p.title }}</a> — {{ p.authors }} ({{ p.year }})
+    {% for t in p.tags.all %}<a href="{% url 'index' %}?tag={{ t.name }}">#{{ t.name }}</a> {% endfor %}
+  </li>
+  {% empty %}
+  <li>No papers yet.</li>
+  {% endfor %}
+</ul>
+{% if tags %}<p>Tags:
+  {% for t in tags %}<a href="{% url 'index' %}?tag={{ t.name }}">#{{ t.name }}</a> {% endfor %}
+</p>{% endif %}
+{% endblock %}

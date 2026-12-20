@@ -1,0 +1,13 @@
+{% extends "papers/layout.html" %}
+{% block body %}
+<h1>Edit paper</h1>
+<form method="post" action="{% url 'edit' paper.pk %}">
+  {% csrf_token %}
+  <input name="title" value="{{ paper.title }}" required>
+  <input name="authors" value="{{ paper.authors }}" required>
+  <input name="year" value="{{ paper.year }}" required>
+  <input name="tags" value="{% for t in paper.tags.all %}{{ t.name }}{% if not forloop.last %},{% endif %}{% endfor %}">
+  <textarea name="notes">{{ paper.notes }}</textarea>
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

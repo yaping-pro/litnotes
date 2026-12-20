@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LitNotes</title>
+  <link rel="stylesheet" href="{% static 'papers/app.css' %}">
+</head>
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'index' %}">LitNotes</a>
+      <a href="{% url 'create' %}">New paper</a>
+      <span>{{ user.username }}</span>
+      <a href="{% url 'logout' %}">Log out</a>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+  </nav>
+  <main>{% block body %}{% endblock %}</main>
+  <script src="{% static 'papers/app.js' %}"></script>
+</body>
+</html>

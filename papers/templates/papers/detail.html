@@ -1,0 +1,11 @@
+{% extends "papers/layout.html" %}
+{% block body %}
+<h1>{{ paper.title }}</h1>
+<p>{{ paper.authors }} ({{ paper.year }})</p>
+<p>{{ paper.notes|linebreaks }}</p>
+<p>{% for t in paper.tags.all %}#{{ t.name }} {% endfor %}</p>
+<a href="{% url 'edit' paper.pk %}">Edit</a>
+<form method="post" action="{% url 'delete' paper.pk %}">
+  {% csrf_token %}<button type="submit">Delete</button>
+</form>
+{% endblock %}
